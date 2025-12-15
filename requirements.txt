@@ -1,0 +1,10 @@
+fastapi
+flask==3.0.0
+flask-cors==4.0.0
+pymongo==4.6.1
+google-generativeai==0.3.2
+chromadb==0.4.22
+numpy==1.26.3
+pandas==2.1.4
+python-dotenv==1.0.0
+PyPDF2==3.0.1

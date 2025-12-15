@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="HMPI Chatbot - Heavy Metal Pollution Index Calculator and AI Assistant">
+    <meta name="keywords" content="HMPI, Heavy Metal, Pollution, Water Quality, Groundwater">
+    <title>HMPI Chatbot - Heavy Metal Pollution Index Calculator</title>
+    
+    <!-- External CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    
+    <!-- Favicon (optional) -->
+    <link rel="icon" type="image/x-icon" href="{{ url_for('static', filename='favicon.ico') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔬 HMPI Analysis System</h1>
+            <p>Heavy Metal Pollution Index Calculator & AI Decision Support</p>
+        </div>
+
+        <div class="main-content">
+            <!-- Chat Section -->
+            <div class="chat-section">
+                <h2 class="section-title">💬 AI Research Assistant</h2>
+                <div class="chat-box" id="chatBox">
+                    <div class="message bot">
+                        Hello! I'm your HMPI research assistant. Ask me anything about Heavy Metal Pollution Index, groundwater contamination, calculation methods, or get help with your analysis.
+                    </div>
+                </div>
+                <div class="input-group">
+                    <input type="text" 
+                           id="chatInput" 
+                           placeholder="Ask about HMPI calculations, standards, or analysis..." 
+                           onkeypress="if(event.key==='Enter') sendMessage()"
+                           aria-label="Chat message input">
+                    <button onclick="sendMessage()" aria-label="Send message">
+                        <span>Send</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Data & Analysis Section -->
+            <div class="data-section">
+                <h2 class="section-title">📊 Data Analysis & Calculations</h2>
+                
+                <div class="tab-buttons" role="tablist">
+                    <button class="tab-button active" 
+                            onclick="switchTab('city-data')" 
+                            role="tab" 
+                            aria-selected="true">
+                        <span>City Data</span>
+                    </button>
+                    <button class="tab-button" 
+                            onclick="switchTab('calculator')" 
+                            role="tab" 
+                            aria-selected="false">
+                        <span>HMPI Calculator</span>
+                    </button>
+                    <button class="tab-button" 
+                            onclick="switchTab('report')" 
+                            role="tab" 
+                            aria-selected="false">
+                        <span>AI Report</span>
+                    </button>
+                </div>
+
+                <!-- City Data Tab -->
+                <div id="city-data" class="tab-content active" role="tabpanel">
+                    <select class="city-select" 
+                            id="citySelect" 
+                            onchange="loadCityData()"
+                            aria-label="Select city">
+                        <option value="">Select a city...</option>
+                    </select>
+                    <div class="loading" id="cityLoading">
+                        <div class="spinner"></div>
+                        <p>Loading city data...</p>
+                    </div>
+                    <div id="cityDataDisplay"></div>
+                </div>
+
+                <!-- Calculator Tab -->
+                <div id="calculator" class="tab-content" role="tabpanel">
+                    <h3>Enter Metal Concentrations (µg/L)</h3>
+                    <div id="metalInputs"></div>
+                    <button onclick="calculateHMPI()" style="width: 100%; margin-top: 20px;">
+                        <span>Calculate Indices</span>
+                    </button>
+                    <div id="calculationResults"></div>
+                </div>
+
+                <!-- Report Tab -->
+                <div id="report" class="tab-content" role="tabpanel">
+                    <h3>Generate
