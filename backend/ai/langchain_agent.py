@@ -13,9 +13,7 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-class HMPIChatbot:
-    """LangChain-based chatbot for HMPI analysis"""
-    
+class HMPIChatbot:    
     def __init__(self):
         self.llm = self._initialize_llm()
         self.embeddings = self._initialize_embeddings()
@@ -24,7 +22,6 @@ class HMPIChatbot:
         self.memory_store = {}  # Session-based memory storage
     
     def _initialize_llm(self):
-        """Initialize Language Model"""
         if settings.USE_GEMINI:
             logger.info("Using Google Gemini as LLM")
             return ChatGoogleGenerativeAI(
@@ -48,7 +45,6 @@ class HMPIChatbot:
         )
     
     async def initialize_vector_store(self):
-        """Initialize Pinecone vector store"""
         try:
             self.vector_store = PineconeVectorStore(
                 index=pinecone_db.get_index(),
@@ -61,12 +57,9 @@ class HMPIChatbot:
             raise
     
     async def initialize_agent(self):
-        """Initialize LangChain agent with tools"""
         try:
-            # Get custom tools
             tools = get_hmpi_tools()
             
-            # Create system prompt
             system_prompt = """You are an expert AI assistant specializing in Heavy Metal Pollution Index (HMPI) analysis and groundwater contamination.
 
 Your capabilities include:
@@ -91,7 +84,6 @@ When discussing health risks, be clear but not alarmist.
 When providing recommendations, be practical and cost-effective.
 """
             
-            # Create prompt template
             prompt = ChatPromptTemplate.from_messages([
                 ("system", system_prompt),
                 MessagesPlaceholder(variable_name="chat_history"),
@@ -99,14 +91,12 @@ When providing recommendations, be practical and cost-effective.
                 MessagesPlaceholder(variable_name="agent_scratchpad")
             ])
             
-            # Create agent
             agent = create_openai_functions_agent(
                 llm=self.llm,
                 tools=tools,
                 prompt=prompt
             )
             
-            # Create agent executor
             self.agent = AgentExecutor(
                 agent=agent,
                 tools=tools,
@@ -122,7 +112,6 @@ When providing recommendations, be practical and cost-effective.
             raise
     
     def get_or_create_memory(self, session_id: str) -> ConversationBufferMemory:
-        """Get or create conversation memory for a session"""
         if session_id not in self.memory_store:
             self.memory_store[session_id] = ConversationBufferMemory(
                 memory_key="chat_history",

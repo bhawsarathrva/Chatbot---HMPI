@@ -7,12 +7,10 @@ import uuid
 import logging
 
 logger = logging.getLogger(__name__)
-
 router = APIRouter()
 
 # Request/Response models
 class ChatMessage(BaseModel):
-    """Chat message model"""
     message: str = Field(..., description="User message", min_length=1)
     session_id: Optional[str] = Field(None, description="Session ID for conversation continuity")
     use_rag: bool = Field(True, description="Whether to use RAG for context")
@@ -32,13 +30,6 @@ class ChatHistoryResponse(BaseModel):
 
 @router.post("/message", response_model=ChatResponse)
 async def send_message(chat_msg: ChatMessage):
-    """
-    Send a message to the chatbot
-    
-    - **message**: User's question or message
-    - **session_id**: Optional session ID (auto-generated if not provided)
-    - **use_rag**: Whether to use RAG for context retrieval
-    """
     try:
         # Generate session ID if not provided
         session_id = chat_msg.session_id or str(uuid.uuid4())
@@ -58,12 +49,6 @@ async def send_message(chat_msg: ChatMessage):
 
 @router.get("/history/{session_id}", response_model=ChatHistoryResponse)
 async def get_history(session_id: str, limit: int = 50):
-    """
-    Get chat history for a session
-    
-    - **session_id**: Session identifier
-    - **limit**: Maximum number of messages to return
-    """
     try:
         messages = await chatbot.get_chat_history(session_id, limit)
         
@@ -79,11 +64,6 @@ async def get_history(session_id: str, limit: int = 50):
 
 @router.delete("/session/{session_id}")
 async def clear_session(session_id: str):
-    """
-    Clear a chat session
-    
-    - **session_id**: Session identifier to clear
-    """
     try:
         await chatbot.clear_session(session_id)
         
@@ -102,13 +82,6 @@ async def add_knowledge(
     category: str = Body(..., embed=True),
     source: str = Body("manual", embed=True)
 ):
-    """
-    Add knowledge to the chatbot's knowledge base
-    
-    - **text**: Knowledge text content
-    - **category**: Category (e.g., "HMPI", "Standards", "Health", "Treatment")
-    - **source**: Source of the knowledge
-    """
     try:
         doc_id = await chatbot.add_knowledge(text, category, source)
         
@@ -124,7 +97,6 @@ async def add_knowledge(
 
 @router.get("/suggested-questions")
 async def get_suggested_questions():
-    """Get suggested questions for users"""
     suggestions = [
         {
             "category": "HMPI Basics",

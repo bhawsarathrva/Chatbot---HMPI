@@ -7,7 +7,7 @@ Before starting, ensure you have:
 1. **Python 3.9+** installed
 2. **MongoDB** (local or cloud - MongoDB Atlas)
 3. **Pinecone Account** ([Sign up](https://www.pinecone.io/))
-4. **OpenAI API Key** ([Get it here](https://platform.openai.com/api-keys))
+4. **GEMINI API Key** ([Get it here])
 5. **Node.js 18+** (for frontend)
 
 ---
@@ -58,8 +58,8 @@ MONGODB_URI=mongodb://localhost:27017/
 PINECONE_API_KEY=your_actual_pinecone_key
 PINECONE_ENVIRONMENT=gcp-starter
 
-# OpenAI
-OPENAI_API_KEY=your_actual_openai_key
+# Gemini
+GEMINI_API_KEY=your_actual_gemini_key
 ```
 
 ### Step 5: Start MongoDB
